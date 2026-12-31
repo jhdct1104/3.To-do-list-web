@@ -1,0 +1,299 @@
+/* ===== 색상 변수 ===== */
+:root {
+  --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --primary: #667eea;
+  --card-bg: #ffffff;
+  --item-bg: #f9f9f9;
+  --chip-bg: #f5f5f5;
+  --border: #e0e0e0;
+  --text: #333333;
+  --text-sub: #666666;
+  --text-done: #999999;
+}
+
+/* 다크 모드 (JS 없이 체크박스 상태로 전환) */
+:root:has(#theme:checked) {
+  --gradient: linear-gradient(135deg, #434a8f 0%, #4a2f66 100%);
+  --primary: #8c9eff;
+  --card-bg: #1e1e2e;
+  --item-bg: #2a2a3c;
+  --chip-bg: #2f2f42;
+  --border: #44445a;
+  --text: #eeeeee;
+  --text-sub: #bbbbbb;
+  --text-done: #777788;
+  color-scheme: dark;
+}
+
+/* ===== 기본 ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--gradient);
+  color: var(--text);
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* 화면에는 숨기고 키보드/스크린리더는 사용 가능 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+/* ===== 카드 ===== */
+.card {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px 30px 48px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== 헤더 ===== */
+.header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 58px;
+  margin-bottom: 25px;
+  padding: 0 50px;
+}
+
+.title {
+  color: var(--primary);
+  font-size: 40px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.theme-toggle {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.icon-sun,
+#theme:checked ~ .icon-moon {
+  display: none;
+}
+
+#theme:checked ~ .icon-sun {
+  display: inline;
+}
+
+/* ===== 입력 영역 ===== */
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.add-input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 20px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-input:focus {
+  border-color: var(--primary);
+}
+
+.add-button {
+  width: 89px;
+  border: none;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.add-button:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== 필터 ===== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  border: none;
+}
+
+.filter span {
+  display: block;
+  padding: 0 22px;
+  border-radius: 23px;
+  background: var(--chip-bg);
+  color: var(--text-sub);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 45px;
+  cursor: pointer;
+}
+
+.filter input:checked + span {
+  background: var(--gradient);
+  color: #ffffff;
+}
+
+/* ===== 할 일 목록 ===== */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 71px;
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--item-bg);
+}
+
+.todo-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.todo-check {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.todo-text {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+}
+
+.action-button {
+  flex-shrink: 0;
+  height: 41px;
+  padding: 0 13px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 14px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.action-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* 키보드 포커스 표시 */
+.theme-toggle:has(:focus-visible),
+.filter input:focus-visible + span,
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ===== 완료된 항목 ===== */
+.todo-item:has(.todo-check:checked) {
+  opacity: 0.6;
+}
+
+.todo-check:checked + .todo-text {
+  color: var(--text-done);
+  text-decoration: line-through;
+}
+
+/* ===== 필터 동작 ===== */
+.card:has(#filter-active:checked) .todo-item:has(.todo-check:checked),
+.card:has(#filter-done:checked) .todo-item:has(.todo-check:not(:checked)) {
+  display: none;
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .todo-label {
+    flex-basis: 100%;
+  }
+}

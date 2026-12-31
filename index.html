@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1 class="title"><span class="title-icon" aria-hidden="true">📋</span> To-Do List</h1>
+      <label class="theme-toggle" title="다크 모드 전환">
+        <input type="checkbox" id="theme" class="sr-only" aria-label="다크 모드">
+        <span class="icon-moon" aria-hidden="true">🌙</span>
+        <span class="icon-sun" aria-hidden="true">☀️</span>
+      </label>
+    </header>
+
+    <form class="add-form">
+      <input type="text" class="add-input" placeholder="새로운 할 일을 입력하세요..." aria-label="새로운 할 일">
+      <button type="submit" class="add-button">추가</button>
+    </form>
+
+    <fieldset class="filters">
+      <legend class="sr-only">할 일 필터</legend>
+      <label class="filter">
+        <input type="radio" name="filter" id="filter-all" class="sr-only" checked>
+        <span>전체</span>
+      </label>
+      <label class="filter">
+        <input type="radio" name="filter" id="filter-active" class="sr-only">
+        <span>진행 중</span>
+      </label>
+      <label class="filter">
+        <input type="radio" name="filter" id="filter-done" class="sr-only">
+        <span>완료</span>
+      </label>
+    </fieldset>
+
+    <ul class="todo-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
