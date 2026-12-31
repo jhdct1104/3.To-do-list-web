@@ -9,14 +9,6 @@ const themeToggle = document.querySelector("#theme");
 let todos = loadTodos();
 
 /* ===== 저장 / 불러오기 ===== */
-function loadTodos() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(TODOS_KEY));
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
-}
 
 function saveTodos() {
   localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
@@ -53,7 +45,11 @@ function createItem(todo) {
   check.checked = todo.done;
 
   label.append(check, createText(todo.text));
-  item.append(label, createButton("edit", "✏️ 수정"), createButton("delete", "🗑️ 삭제"));
+  item.append(
+    label,
+    createButton("edit", "✏️ 수정"),
+    createButton("delete", "🗑️ 삭제"),
+  );
   return item;
 }
 
@@ -67,7 +63,11 @@ form.addEventListener("submit", (event) => {
 
   const text = input.value.trim();
   if (text) {
-    const todo = { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, text, done: false };
+    const todo = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      text,
+      done: false,
+    };
     todos.push(todo);
     saveTodos();
     list.append(createItem(todo));
@@ -75,7 +75,8 @@ form.addEventListener("submit", (event) => {
 
     // '완료' 필터에서는 새 항목이 안 보이므로 '전체'로 전환
     const doneFilter = document.querySelector("#filter-done");
-    if (doneFilter.checked) document.querySelector("#filter-all").checked = true;
+    if (doneFilter.checked)
+      document.querySelector("#filter-all").checked = true;
   }
   input.focus();
 });
