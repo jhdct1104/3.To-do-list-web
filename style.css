@@ -119,6 +119,16 @@ button {
   display: inline;
 }
 
+/* ===== 현재 시간 ===== */
+.clock {
+  display: block;
+  margin-bottom: 25px;
+  color: var(--text-sub);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums; /* 숫자 폭을 고정해 흔들림 방지 */
+  text-align: center;
+}
+
 /* ===== 입력 영역 ===== */
 .add-form {
   display: flex;
